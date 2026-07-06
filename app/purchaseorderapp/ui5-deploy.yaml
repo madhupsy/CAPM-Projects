@@ -1,0 +1,14 @@
+specVersion: "4.0"
+metadata:
+  name: purchaseorderapp
+type: application
+resources:
+  configuration:
+    paths:
+      webapp: webapp
+builder:
+  resources:
+    excludes:
+      - "/test/**"
+      - "/localService/**"
+ 

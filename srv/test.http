@@ -1,0 +1,132 @@
+GET http://localhost:4004/catalogService
+
+###
+GET http://localhost:4004/catalogService/employeeSet
+
+###
+GET http://localhost:4004/catalogService/employeeSet?$filter=ID eq '02BD2137-0890-1EEA-A6C2-BB55C19787FB'
+
+###
+POST  http://localhost:4004/catalogService/employeeSet
+Content-Type: application/json
+
+{
+    "nameFirst": "Madhu",
+    "nameMiddle": null,
+    "nameLast": "Spring",
+    "nameInitials": null,
+    "sex": "F",
+    "language": "E",
+    "phoneNumber": "+91 7760405081",
+    "email": "sally.spring@gmail.com",
+    "loginName": "SPRINGS",
+    "currency_code": "USD",
+    "salaryAmount": 50000,
+    "accountNumber": "1234567890",
+    "bankId": "510000655",
+    "bankName": "My Bank of Antioch"
+}
+
+###
+PATCH http://localhost:4004/catalogService/employeeSet('02BD2137-0890-1EEA-A6C2-BB55C19787FB')
+Content-Type: application/json
+
+{
+      "nameFirst": "Madhu",
+      "nameLast": "Spring",
+      "phoneNumber": "+91 7760405081",
+      "email": "sally.spring@itelo.info",
+      "salaryAmount": "1000000",
+      "currency_code": "USD"
+}
+
+
+###
+GET http://localhost:4004/catalogService/employeeSet/02BD2137-0890-1EEA-A6C2-BB55C19787FB
+
+
+###
+GET http://localhost:4004/catalogService/POs
+
+
+###
+POST http://localhost:4004/odata/v4/my/InsertEmployeeSet
+Content-Type: application/json  
+
+{
+    "nameFirst": "Madara",
+    "nameMiddle": null,
+    "nameLast": "Spring",
+    "nameInitials": null,
+    "sex": "M",
+    "language": "E",
+    "phoneNumber": "+91 7760405081",
+    "email": "sally.spring@gmail.com",
+    "loginName": "SPRINGS",
+    "currency_code": "USD",
+    "salaryAmount": 50000,
+    "accountNumber": "1234567890",
+    "bankId": "510000655",
+    "bankName": "My Bank of Antioch"
+}
+
+
+###
+PUT http://localhost:4004/odata/v4/my/UpdateEmployeeSet/c9e9a1d1-7e78-4cd3-9069-523fa79b926a
+Content-Type: application/json
+
+{
+    "ID": "c9e9a1d1-7e78-4cd3-9069-523fa79b926a",
+    "nameFirst": "ITACHI",
+    "nameLast": "Uchiha"
+    
+}
+
+//above updated changes are seen below get method
+###
+GET http://localhost:4004/odata/v4/my/ReadEmployeeSet/c9e9a1d1-7e78-4cd3-9069-523fa79b926a
+
+###
+DELETE http://localhost:4004/odata/v4/my/DeleteEmployeeSet/c9e9a1d1-7e78-4cd3-9069-523fa79b926a
+
+###
+GET http://localhost:4004/catalogService/POs('02BD2137-0890-1EEA-A6C2-BB55C1978999')/catalogService.largestOrder()
+
+
+###
+POST http://localhost:4004/catalogService/POs('02BD2137-0890-1EEA-A6C2-BB55C1978999')/catalogService.boost
+Content-Type: application/json
+
+{} 
+
+###
+GET http://localhost:4004/catalogService/POs('02BD2137-0890-1EEA-A6C2-BB55C1978999')
+
+
+
+###-----v2 magic
+GET http://localhost:4004/v2/catalogService
+
+
+###
+GET http://localhost:4004/v2/catalogService/$metadata
+
+###
+GET http://localhost:4004/v2/catalogService/employeeSet
+
+
+###
+GET http://localhost:4004/v2/catalogService/POs('02BD2137-0890-1EEA-A6C2-BB55C1978999')
+
+###--v2 calling action from srv
+POST http://localhost:4004/v2/catalogService/POs_boost?ID=02BD2137-0890-1EEA-A6C2-BB55C1978999
+Content-Type: application/json
+
+{}  
+
+###---v2 calling function from srv
+GET http://localhost:4004/v2/catalogService/POs_largestOrder?ID=02BD2137-0890-1EEA-A6C2-BB55C1978999
+
+### ---- authorization and authentication
+GET http://localhost:4004/v2/catalogService/POs
+Authorization: Basic madhu:

@@ -1,0 +1,32 @@
+{
+  "generationParameters": {
+    "generationDate": "Wed May 27 2026 04:06:25 GMT+0000 (Coordinated Universal Time)",
+    "generatorPlatform": "SAP Business Application Studio",
+    "serviceType": "Local CAP",
+    "metadataFilename": "",
+    "serviceUrl": "http://localhost:4004/catalogService/",
+    "appName": "purchaseorderapp",
+    "appTitle": "Manage Purchase Order",
+    "appDescription": "An SAP Fiori application.",
+    "appNamespace": "madhu.app",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.148.0",
+    "enableEslint": true,
+    "enableTypeScript": false,
+    "showMockDataInfo": false,
+    "generatorVersion": "1.25.0",
+    "template": "List Report Page V4",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [
+      {
+        "type": "Main Entity",
+        "value": "POs"
+      },
+      {
+        "type": "Navigation Entity",
+        "value": "Items"
+      }
+    ],
+    "launchText": "To launch the generated app, start your CAP project:  and navigate to the following location in your browser:\n\nhttp://localhost:4004/purchaseorderapp/webapp/index.html"
+  }
+}

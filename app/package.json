@@ -1,0 +1,13 @@
+{
+  "name": "purchaseorderapp",
+  "version": "0.0.1",
+  "private": true,
+  "dependencies": {
+    "@sap/approuter": "^22.0.2"
+  },
+  "scripts": {
+    "start": "node node_modules/@sap/approuter/approuter.js"
+  }
+}
+ 
+ 

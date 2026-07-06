@@ -1,0 +1,82 @@
+{
+  "name": "CAPM",
+  "version": "1.0.0",
+  "dependencies": {
+    "@cap-js/hana": "^2.8.0",
+    "@sap/approuter": "^22.0.1",
+    "@sap/cds": "^9",
+    "@sap/cds-odata-v2-adapter-proxy": "^1.9.21",
+    "@sap/hana-client": "^2.28.21",
+    "@sap/xsenv": "^6.2.1",
+    "@sap/xssec": "^4.13.0",
+    "express": "^5.2.1",
+    "passport": "^0.7.0"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2.4.0",
+    "@sap/cds-dk": "^9",
+    "cds-plugin-ui5": "^0.13.0",
+    "sqlite3": "^6.0.1"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-bikere": "cds watch --open bikere/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "cds": {
+    "hana": {
+      "deploy-format": "hdbtable"
+    },
+    "requires": {
+      "db": {
+        "kind": "sql"
+      },
+      "auth": {
+        "[production]": {
+          "strategy": "JWT"
+        },
+        "[development]": {
+          "strategy": "mock",
+          "users": {
+            "madhu": {
+              "roles": [
+                "Admin"
+              ]
+            },
+            "hari": {
+              "roles": [
+                "Viewer"
+              ]
+            }
+          }
+        }
+      },
+      "[production]": {
+        "db": {
+          "kind": "hana"
+        },
+        "uaa": {
+          "kind": "xsuaa"
+        }
+      }
+    }
+  },
+  "private": true,
+  "description": "madhu's application",
+  "main": "index.js",
+  "keywords": [
+    "capm",
+    "fiori",
+    "full-stack",
+    "cloud",
+    "application",
+    "mta"
+  ],
+  "author": "Madhu",
+  "license": "ISC",
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/purchaseorderapp"
+  ]
+}
